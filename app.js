@@ -76,7 +76,7 @@ const HOOKS = {
 // tes infos perso (adresses, arrêt de bus…) : dans ton coffre Supabase, lisibles seulement par toi connecté
 PERSO = await sb.rpc("jarvis_perso").then(r => r.data || {}, () => ({}));
 const modele = async (nom) => { const { data } = await sb.storage.from("modeles").createSignedUrl(nom, 3600); return data && data.signedUrl; };
-V = VUE === "ville" ? await (await import("./ville.js?v=ville14")).creerVille(canvas, HOOKS)
+V = VUE === "ville" ? await (await import("./ville.js?v=ville15")).creerVille(canvas, HOOKS)
   : await (await import("./carte.js?v=carte12")).creerCarte(canvas, HOOKS, { fn: appeler, perso: PERSO, modele });
 document.body.classList.toggle("vuecarte", VUE === "carte");
 if (location.search.includes("regard")) window.__V = V;   // (outil de vérification)

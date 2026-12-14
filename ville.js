@@ -782,7 +782,7 @@ const ground=new THREE.Mesh(new THREE.ShapeGeometry(gshape,48),new THREE.MeshSta
    ============================================================ */
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
 const MOBILE=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700;
-renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.25:1.5)); renderer.setSize(innerWidth,innerHeight,false);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight,false);
 renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
@@ -801,7 +801,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(700,48,24),new THREE.ShaderMat
       gl_FragColor=vec4(col,1.);}`}));
 scene.add(sky);
 scene.fog=new THREE.Fog(0xcfd9e4,110,340);
-const sun=new THREE.DirectionalLight(0xffffff,3); sun.castShadow=true; sun.shadow.mapSize.set(MOBILE?2048:4096,MOBILE?2048:4096);
+const sun=new THREE.DirectionalLight(0xffffff,3); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096);
 Object.assign(sun.shadow.camera,{left:-115,right:115,top:80,bottom:-80,near:1,far:500}); sun.shadow.bias=-.0003; sun.shadow.normalBias=.03; sun.shadow.radius=4;
 scene.add(sun,sun.target);
 const hemi=new THREE.HemisphereLight(0xd3dcea,0xe2d9cc,.5); scene.add(hemi);
@@ -1802,8 +1802,8 @@ const rt=new THREE.WebGLRenderTarget(innerWidth*renderer.getPixelRatio(),innerHe
 const composer=new EffectComposer(renderer,rt);
 composer.addPass(new RenderPass(scene,camera));
 const gtao=new GTAOPass(scene,camera,innerWidth,innerHeight);
-gtao.updateGtaoMaterial({radius:.9,distanceExponent:1.4,thickness:1.5,scale:1.15,samples:MOBILE?8:16});
-gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:MOBILE?4:6,rings:2,samples:MOBILE?8:16});
+gtao.updateGtaoMaterial({radius:.9,distanceExponent:1.4,thickness:1.5,scale:1.15,samples:16});
+gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:16});
 gtao.blendIntensity=1.0;
 composer.addPass(gtao);
 // la fumée et les chiffres en particules ne doivent pas passer dans le calcul d'ombre (sinon : grosse tache noire au-dessus de la cheminée)
