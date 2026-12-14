@@ -232,6 +232,10 @@ function renderSheet(p) {
 }
 function deselect() { if (!S.sel) return; S.sel = null; sheet.classList.remove("open"); $("lieubar").classList.remove("on"); $("ask").classList.remove("away"); viewShiftGoal = 0; V.fermer(); }
 $("pClose").addEventListener("click", closeDetails);
+// bouton du haut : passe de la nouvelle carte à l'ancienne ville (et inversement)
+{ const bv = $("vue"), autre = VUE === "carte" ? "ville" : "carte";
+  bv.setAttribute("aria-label", autre === "ville" ? "Passer à l’ancienne ville" : "Passer à la nouvelle carte"); bv.title = bv.getAttribute("aria-label");
+  bv.addEventListener("click", () => { try { localStorage.setItem("jarvis_vue", autre); } catch (_) {} location.reload(); }); }
 $("home").addEventListener("click", () => { deselect(); closeTalk(); closeBook(); closeSettings(); overview(); });
 function swipeClose(el, fn) { let y0 = null;
   // on ne ferme qu'en tirant la poignée ou l'en-tête vers le bas : le reste de la fenêtre défile librement
